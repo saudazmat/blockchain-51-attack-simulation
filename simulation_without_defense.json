@@ -1,0 +1,49 @@
+{
+  "network_config": {
+    "num_miners": 5,
+    "difficulty": 2,
+    "simulation_duration": 20
+  },
+  "attacker_config": {
+    "hash_power": 0.55,
+    "behavior": "51_attack"
+  },
+  "lpc_defense_enabled": false,
+  "results": {
+    "chain_length": 9,
+    "lpc_defense_enabled": false,
+    "attack_success_rate": 1.0,
+    "lpc_rejections": 0,
+    "total_attacks": 1,
+    "successful_attacks": 1,
+    "utxo_mismatches": 1,
+    "double_spend_attempts": 1,
+    "miner_distribution": {
+      "Miner_0": {
+        "blocks": 2,
+        "percentage": 22.22222222222222
+      },
+      "Miner_1": {
+        "blocks": 2,
+        "percentage": 22.22222222222222
+      },
+      "Miner_2": {
+        "blocks": 2,
+        "percentage": 22.22222222222222
+      },
+      "Miner_3": {
+        "blocks": 1,
+        "percentage": 11.11111111111111
+      },
+      "Miner_4": {
+        "blocks": 1,
+        "percentage": 11.11111111111111
+      },
+      "Mallory": {
+        "blocks": 5,
+        "percentage": 55.55555555555556
+      }
+    },
+    "total_events": 18
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "simulation_metadata": {
+    "total_events": 18,
+    "duration": 0.015186786651611328,
+    "generated_at": "2026-04-07T13:13:28.496798"
+  },
+  "metrics": {
+    "total_blocks_mined": 13,
+    "blocks_by_miner": {
+      "Miner_0": 2,
+      "Miner_1": 2,
+      "Miner_2": 2,
+      "Miner_3": 1,
+      "Miner_4": 1,
+      "Mallory": 5
+    },
+    "lpc_rejections": 0,
+    "attack_attempts": 1,
+    "successful_attacks": 1,
+    "utxo_mismatches": 1,
+    "double_spend_attempts": 1
+  },
+  "events": [
+    {
+      "timestamp": 1775549608.4798,
+      "datetime": "2026-04-07T13:13:28.479800",
+      "event_type": "block_mined",
+      "block_height": 1,
+      "details": {
+        "block_index": 1,
+        "miner_id": "Miner_0",
+        "miner_type": "honest",
+        "hash": "0069e576b282f25047d7259bd8232983e480b16a8fd68c5877c2205c82a401d2",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4820244,
+      "datetime": "2026-04-07T13:13:28.482024",
+      "event_type": "block_mined",
+      "block_height": 2,
+      "details": {
+        "block_index": 2,
+        "miner_id": "Miner_1",
+        "miner_type": "honest",
+        "hash": "0030f3ad1d833ba7cec088c034c844fd1899ba3112cd6c2a4247a81e113277de",
+        "transactions": 1,
+        "mining_duration": 0.0020284652709960938,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4838245,
+      "datetime": "2026-04-07T13:13:28.483824",
+      "event_type": "block_mined",
+      "block_height": 3,
+      "details": {
+        "block_index": 3,
+        "miner_id": "Miner_2",
+        "miner_type": "honest",
+        "hash": "0091f33829fb53bbd91ae0eea6ee855c0c3f47aa139adf9302aa86e857bd048b",
+        "transactions": 1,
+        "mining_duration": 0.0018000602722167969,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4857917,
+      "datetime": "2026-04-07T13:13:28.485792",
+      "event_type": "block_mined",
+      "block_height": 4,
+      "details": {
+        "block_index": 4,
+        "miner_id": "Miner_3",
+        "miner_type": "honest",
+        "hash": "00ed4262a273912d2d71f77729f8dbbbef1d917e6765453e95180777069f9732",
+        "transactions": 1,
+        "mining_duration": 0.001967191696166992,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4878109,
+      "datetime": "2026-04-07T13:13:28.487811",
+      "event_type": "block_mined",
+      "block_height": 5,
+      "details": {
+        "block_index": 5,
+        "miner_id": "Miner_4",
+        "miner_type": "honest",
+        "hash": "0044c4e5c80cdf92a66c1b1fcaf18c0df22bc2aa9cfafaebcbd6df67f6ad8162",
+        "transactions": 1,
+        "mining_duration": 0.002019166946411133,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4888265,
+      "datetime": "2026-04-07T13:13:28.488827",
+      "event_type": "attack_started",
+      "block_height": 5,
+      "details": {
+        "attacker_id": "Mallory",
+        "hash_power": 0.55,
+        "fork_point": 5,
+        "honest_chain_length": 6
+      }
+    },
+    {
+      "timestamp": 1775549608.4888265,
+      "datetime": "2026-04-07T13:13:28.488827",
+      "event_type": "block_mined",
+      "block_height": 6,
+      "details": {
+        "block_index": 6,
+        "miner_id": "Miner_0",
+        "miner_type": "honest",
+        "hash": "00a577a4d9dd595fdaa24c8363f9725a053d417d16afd017783cd79e46b5e133",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4897738,
+      "datetime": "2026-04-07T13:13:28.489774",
+      "event_type": "block_mined",
+      "block_height": 7,
+      "details": {
+        "block_index": 7,
+        "miner_id": "Miner_1",
+        "miner_type": "honest",
+        "hash": "00ee530d8e8ed2fcf7878f228470b4c568fb0afde5d97d7c071d2ab61eb72baa",
+        "transactions": 1,
+        "mining_duration": 0.0009472370147705078,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4897738,
+      "datetime": "2026-04-07T13:13:28.489774",
+      "event_type": "block_mined",
+      "block_height": 8,
+      "details": {
+        "block_index": 8,
+        "miner_id": "Miner_2",
+        "miner_type": "honest",
+        "hash": "001b1d2ad22417989915d25f8e4cb4c02f0da8671ea99679c9c81a13c4304605",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4897738,
+      "datetime": "2026-04-07T13:13:28.489774",
+      "event_type": "block_mined",
+      "block_height": 6,
+      "details": {
+        "block_index": 6,
+        "miner_id": "Mallory",
+        "miner_type": "malicious",
+        "hash": "0064347e1bbd0ac1fde8f42917da42b6af71601aa283d46594424e4ed5e12ac5",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4907703,
+      "datetime": "2026-04-07T13:13:28.490770",
+      "event_type": "block_mined",
+      "block_height": 7,
+      "details": {
+        "block_index": 7,
+        "miner_id": "Mallory",
+        "miner_type": "malicious",
+        "hash": "00888ff7d5edf62ebf95883315ac875d5af1a0a9737bd04655319861d18d27c2",
+        "transactions": 1,
+        "mining_duration": 0.0009965896606445312,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.492799,
+      "datetime": "2026-04-07T13:13:28.492799",
+      "event_type": "block_mined",
+      "block_height": 8,
+      "details": {
+        "block_index": 8,
+        "miner_id": "Mallory",
+        "miner_type": "malicious",
+        "hash": "00ec29d18192e575a208a83294aa5d2c7cdfe52aa864444af04d3acc6cdca317",
+        "transactions": 1,
+        "mining_duration": 0.0020287036895751953,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4948037,
+      "datetime": "2026-04-07T13:13:28.494804",
+      "event_type": "block_mined",
+      "block_height": 9,
+      "details": {
+        "block_index": 9,
+        "miner_id": "Mallory",
+        "miner_type": "malicious",
+        "hash": "00e61c6e6872331a71d6fc7c3d973e5cf0f2049e95db63d8ebde41746666f417",
+        "transactions": 1,
+        "mining_duration": 0.0020046234130859375,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4949868,
+      "datetime": "2026-04-07T13:13:28.494987",
+      "event_type": "block_mined",
+      "block_height": 10,
+      "details": {
+        "block_index": 10,
+        "miner_id": "Mallory",
+        "miner_type": "malicious",
+        "hash": "00fe71643510ed8e52c3610aba5a6f3cc3e85d901ead3416483401db1a203d9a",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4949868,
+      "datetime": "2026-04-07T13:13:28.494987",
+      "event_type": "utxo_mismatch",
+      "block_height": 9,
+      "details": {
+        "attacker_id": "Mallory",
+        "differences_count": 6,
+        "differences": [
+          "Balance mismatch for receiver...: 0.0 vs 57.77212703869583",
+          "Balance mismatch for receiver...: 0.0 vs 18.215558672387804",
+          "Balance mismatch for receiver...: 0.0 vs 24.505948482533352",
+          "Balance mismatch for receiver...: 0.0 vs 29.910655490033985",
+          "Balance mismatch for network...: 400.0 vs 250.0",
+          "Balance mismatch for receiver...: 0.0 vs 10.65912503032241"
+        ]
+      }
+    },
+    {
+      "timestamp": 1775549608.4949868,
+      "datetime": "2026-04-07T13:13:28.494987",
+      "event_type": "double_spend_detected",
+      "block_height": 9,
+      "details": {
+        "attacker_id": "Mallory",
+        "utxo_mismatches": 6
+      }
+    },
+    {
+      "timestamp": 1775549608.4949868,
+      "datetime": "2026-04-07T13:13:28.494987",
+      "event_type": "attack_published",
+      "block_height": 11,
+      "details": {
+        "attacker_id": "Mallory",
+        "success": true,
+        "private_length": 11,
+        "honest_length": 9,
+        "blocks_ahead": 2,
+        "utxo_mismatches": 6
+      }
+    },
+    {
+      "timestamp": 1775549608.4949868,
+      "datetime": "2026-04-07T13:13:28.494987",
+      "event_type": "chain_reorganization",
+      "block_height": 11,
+      "details": {
+        "old_length": 9,
+        "new_length": 11,
+        "attacker_id": "Mallory"
+      }
+    }
+  ]
+}

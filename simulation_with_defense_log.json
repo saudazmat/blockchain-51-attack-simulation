@@ -1,0 +1,213 @@
+{
+  "simulation_metadata": {
+    "total_events": 13,
+    "duration": 0.012762069702148438,
+    "generated_at": "2026-04-07T13:13:28.466834"
+  },
+  "metrics": {
+    "total_blocks_mined": 11,
+    "blocks_by_miner": {
+      "Miner_0": 1,
+      "Miner_1": 1,
+      "Miner_2": 1,
+      "Miner_3": 1,
+      "Miner_4": 1,
+      "LPC_Tester": 6
+    },
+    "lpc_rejections": 1,
+    "attack_attempts": 0,
+    "successful_attacks": 0,
+    "utxo_mismatches": 0,
+    "double_spend_attempts": 0
+  },
+  "events": [
+    {
+      "timestamp": 1775549608.4530647,
+      "datetime": "2026-04-07T13:13:28.453065",
+      "event_type": "block_mined",
+      "block_height": 1,
+      "details": {
+        "block_index": 1,
+        "miner_id": "Miner_0",
+        "miner_type": "honest",
+        "hash": "0034f201483ed8f48b11d6c41c75db1014b20d4f3baee4badbe6407584e1c34b",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4540622,
+      "datetime": "2026-04-07T13:13:28.454062",
+      "event_type": "block_mined",
+      "block_height": 2,
+      "details": {
+        "block_index": 2,
+        "miner_id": "Miner_1",
+        "miner_type": "honest",
+        "hash": "00d0fefab5c2e7ed2bb3107925e5462f5afb0f8ab7e610ed7d2365276be4bcca",
+        "transactions": 1,
+        "mining_duration": 0.0009975433349609375,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.457054,
+      "datetime": "2026-04-07T13:13:28.457054",
+      "event_type": "block_mined",
+      "block_height": 3,
+      "details": {
+        "block_index": 3,
+        "miner_id": "Miner_2",
+        "miner_type": "honest",
+        "hash": "00d0afdca63dafd570dcef1fb2e6845840411da6b233a158e69a589ad0b5b5bf",
+        "transactions": 1,
+        "mining_duration": 0.0011751651763916016,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4571054,
+      "datetime": "2026-04-07T13:13:28.457105",
+      "event_type": "block_mined",
+      "block_height": 4,
+      "details": {
+        "block_index": 4,
+        "miner_id": "Miner_3",
+        "miner_type": "honest",
+        "hash": "003df0edb4bf0d0c5feb4a57a1455d835ab9a46304af0f41b8bec797ac15c2e4",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4580517,
+      "datetime": "2026-04-07T13:13:28.458052",
+      "event_type": "block_mined",
+      "block_height": 5,
+      "details": {
+        "block_index": 5,
+        "miner_id": "Miner_4",
+        "miner_type": "honest",
+        "hash": "002a64f2d00ab167896b44b21863f3689cdf178bb47d2aec21143cb2d5e220ca",
+        "transactions": 1,
+        "mining_duration": 0.0009462833404541016,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4590487,
+      "datetime": "2026-04-07T13:13:28.459049",
+      "event_type": "block_mined",
+      "block_height": 6,
+      "details": {
+        "block_index": 6,
+        "miner_id": "LPC_Tester",
+        "miner_type": "malicious",
+        "hash": "00df03be5543ab4daa6e96dab143e64c52222c4f6211326e2dbe3ffb2b4e481e",
+        "transactions": 1,
+        "mining_duration": 0.0009970664978027344,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.459528,
+      "datetime": "2026-04-07T13:13:28.459528",
+      "event_type": "block_mined",
+      "block_height": 7,
+      "details": {
+        "block_index": 7,
+        "miner_id": "LPC_Tester",
+        "miner_type": "malicious",
+        "hash": "004ca7cd5ff1f0c383bb9d3d096fdbc2ad9c05e882a980ee135184b4771aac1c",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4615247,
+      "datetime": "2026-04-07T13:13:28.461525",
+      "event_type": "block_mined",
+      "block_height": 8,
+      "details": {
+        "block_index": 8,
+        "miner_id": "LPC_Tester",
+        "miner_type": "malicious",
+        "hash": "008cbf8940a008a34caf544eed9e7bf4d2cbaea15f5c67cab54b18abd8378be6",
+        "transactions": 1,
+        "mining_duration": 0.001996755599975586,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4629633,
+      "datetime": "2026-04-07T13:13:28.462963",
+      "event_type": "block_mined",
+      "block_height": 9,
+      "details": {
+        "block_index": 9,
+        "miner_id": "LPC_Tester",
+        "miner_type": "malicious",
+        "hash": "001d21939f19fbeda23d6184199b6d9a30b01b0246f98ef2c7c3524bd2b18fe7",
+        "transactions": 1,
+        "mining_duration": 0.0014386177062988281,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4648755,
+      "datetime": "2026-04-07T13:13:28.464875",
+      "event_type": "block_mined",
+      "block_height": 10,
+      "details": {
+        "block_index": 10,
+        "miner_id": "LPC_Tester",
+        "miner_type": "malicious",
+        "hash": "004692e10da5bbf01c4c5ebe36ac8bed8a1fd0ff5fda2ffa6d02ffe444b9cc24",
+        "transactions": 1,
+        "mining_duration": 0.0019121170043945312,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4648755,
+      "datetime": "2026-04-07T13:13:28.464875",
+      "event_type": "block_mined",
+      "block_height": 11,
+      "details": {
+        "block_index": 11,
+        "miner_id": "LPC_Tester",
+        "miner_type": "malicious",
+        "hash": "0092f30651592267711bf11b6902511070f8d1dad4b0eabd60ee8c2ca1d1614f",
+        "transactions": 1,
+        "mining_duration": 0.0,
+        "difficulty": 2
+      }
+    },
+    {
+      "timestamp": 1775549608.4648755,
+      "datetime": "2026-04-07T13:13:28.464875",
+      "event_type": "lpc_triggered",
+      "block_height": 12,
+      "details": {
+        "miner_id": "LPC_Tester",
+        "consecutive_blocks": 6,
+        "limit": 6,
+        "reason": "LPC limit exceeded"
+      }
+    },
+    {
+      "timestamp": 1775549608.4658267,
+      "datetime": "2026-04-07T13:13:28.465827",
+      "event_type": "block_rejected",
+      "block_height": 12,
+      "details": {
+        "miner_id": "LPC_Tester",
+        "reason": "LPC_VIOLATION",
+        "consecutive_count": 6
+      }
+    }
+  ]
+}

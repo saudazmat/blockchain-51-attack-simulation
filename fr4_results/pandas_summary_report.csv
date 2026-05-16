@@ -1,0 +1,9 @@
+Hash Power,Scenario,Trials,Success_Rate_Pct,Std_Dev,LPC_Rejections,UTXO_Mismatches,Double_Spends,Chain_Length,Runtime_s,Events_Logged
+51%,LPC OFF,5,100.0,0.0,0,1,1,11,0.021,21
+51%,LPC ON,5,0.0,0.0,1,0,0,13,0.013,14
+55%,LPC OFF,5,100.0,0.0,0,1,1,11,0.022,21
+55%,LPC ON,5,0.0,0.0,1,0,0,13,0.018,14
+60%,LPC OFF,5,100.0,0.0,0,1,1,11,0.031,21
+60%,LPC ON,5,0.0,0.0,1,0,0,13,0.018,14
+65%,LPC OFF,5,100.0,0.0,0,1,1,11,0.025,21
+65%,LPC ON,5,0.0,0.0,1,0,0,13,0.028,14
