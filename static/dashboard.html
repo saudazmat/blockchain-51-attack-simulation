@@ -24,8 +24,11 @@
   .stat-card {
     background: #1a1d2e; border-radius: 10px; padding: 20px;
     border-left: 4px solid #2e75b6; text-align: center;
+    transition: border-color 0.4s;
   }
-  .stat-card .value { font-size: 36px; font-weight: bold; color: #4fc3f7; }
+  .stat-card.alert { border-left-color: #f44336; }
+  .stat-card .value { font-size: 36px; font-weight: bold; color: #4fc3f7; transition: color 0.4s; }
+  .stat-card.alert .value { color: #ef9a9a; }
   .stat-card .label { font-size: 13px; color: #90a4ae; margin-top: 6px; }
 
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
@@ -33,7 +36,6 @@
   .card h3 { font-size: 15px; color: #4fc3f7; margin-bottom: 16px;
     border-bottom: 1px solid #263040; padding-bottom: 8px; }
 
-  /* Config form */
   .form-group { margin-bottom: 14px; }
   .form-group label { font-size: 13px; color: #90a4ae; display: block; margin-bottom: 5px; }
   .form-group input, .form-group select {
@@ -44,65 +46,54 @@
   .toggle { position: relative; width: 44px; height: 24px; }
   .toggle input { opacity: 0; width: 0; height: 0; }
   .slider {
-    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    position: absolute; top:0; left:0; right:0; bottom:0;
     background: #263040; border-radius: 24px; cursor: pointer; transition: .3s;
   }
   .slider:before {
-    content: ""; position: absolute; height: 18px; width: 18px;
-    left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: .3s;
+    content:""; position:absolute; height:18px; width:18px;
+    left:3px; bottom:3px; background:white; border-radius:50%; transition:.3s;
   }
   input:checked + .slider { background: #2e75b6; }
   input:checked + .slider:before { transform: translateX(20px); }
 
-  .btn {
-    padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;
-    font-size: 14px; font-weight: 600; margin-right: 8px; margin-top: 6px;
-  }
-  .btn-primary { background: #2e75b6; color: white; }
-  .btn-success { background: #388e3c; color: white; }
-  .btn-danger  { background: #c62828; color: white; }
-  .btn:hover { opacity: 0.85; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer;
+    font-size: 14px; font-weight: 600; }
+  .btn-config  { background: #2e75b6; color: white; }
+  .btn-start   { background: #388e3c; color: white; }
+  .btn-stop    { background: #c62828; color: white; }
+  .btn-reset   { background: #424242; color: #ccc; }
+  .btn:hover   { opacity: 0.85; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-  /* Chain visualization */
-  #chain-container {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    min-height: 80px; align-items: center;
-  }
-  .block-box {
-    padding: 8px 12px; border-radius: 6px; font-size: 12px;
-    text-align: center; min-width: 80px;
-  }
-  .block-genesis  { background: #37474f; border: 1px solid #78909c; }
-  .block-honest   { background: #1b5e20; border: 1px solid #4caf50; }
-  .block-malicious{ background: #7f0000; border: 1px solid #f44336; }
-  .block-arrow { color: #546e7a; font-size: 18px; align-self: center; }
-
-  /* Events log */
-  #events-log {
-    height: 220px; overflow-y: auto; font-size: 12px;
-    font-family: 'Courier New', monospace;
-  }
-  .event-item { padding: 5px 8px; border-radius: 4px; margin-bottom: 4px; }
-  .event-block_mined      { background: #1b3a1b; color: #81c784; }
-  .event-block_rejected   { background: #3e1a1a; color: #ef9a9a; }
-  .event-attack_started   { background: #4a2000; color: #ffb74d; }
-  .event-attack_published { background: #4a0000; color: #ff8a80; }
-  .event-lpc_triggered    { background: #1a2a4a; color: #90caf9; }
-  .event-utxo_mismatch    { background: #3e2a00; color: #ffd54f; }
-  .event-default          { background: #1e1e2e; color: #b0bec5; }
-
-  /* LPC meter */
   .lpc-bar-bg { background: #263040; border-radius: 6px; height: 18px; overflow: hidden; }
   .lpc-bar { height: 100%; border-radius: 6px; transition: width 0.4s, background 0.4s; }
 
-  .status-badge {
-    display: inline-block; padding: 3px 10px; border-radius: 12px;
-    font-size: 12px; font-weight: bold;
-  }
-  .badge-on  { background: #1b5e20; color: #a5d6a7; }
-  .badge-off { background: #7f0000; color: #ef9a9a; }
+  .status-badge { display:inline-block; padding:3px 10px; border-radius:12px; font-size:12px; font-weight:bold; }
+  .badge-on  { background:#1b5e20; color:#a5d6a7; }
+  .badge-off { background:#7f0000; color:#ef9a9a; }
 
-  #status-msg { margin-top: 10px; font-size: 13px; color: #ffd54f; min-height: 20px; }
+  #status-msg { margin-top:10px; font-size:13px; color:#ffd54f; min-height:20px; }
+
+  #chain-container { display:flex; flex-wrap:wrap; gap:8px; min-height:80px; align-items:center; }
+  .block-box { padding:8px 12px; border-radius:6px; font-size:12px; text-align:center; min-width:80px; }
+  .block-genesis   { background:#37474f; border:1px solid #78909c; }
+  .block-honest    { background:#1b5e20; border:1px solid #4caf50; }
+  .block-malicious { background:#7f0000; border:1px solid #f44336; }
+  .block-arrow { color:#546e7a; font-size:18px; align-self:center; }
+
+  #events-log { height:220px; overflow-y:auto; font-size:12px; font-family:'Courier New',monospace; }
+  .event-item { padding:5px 8px; border-radius:4px; margin-bottom:4px; }
+  .event-block_mined      { background:#1b3a1b; color:#81c784; }
+  .event-block_rejected   { background:#3e1a1a; color:#ef9a9a; }
+  .event-attack_started   { background:#4a2000; color:#ffb74d; }
+  .event-attack_published { background:#4a0000; color:#ff8a80; }
+  .event-lpc_triggered    { background:#1a2a4a; color:#90caf9; }
+  .event-utxo_mismatch    { background:#3e2a00; color:#ffd54f; }
+  .event-default          { background:#1e1e2e; color:#b0bec5; }
+
+  .legend-row { margin-top:12px; font-size:12px; color:#546e7a; display:flex; gap:10px; }
+  .legend-pill { padding:2px 8px; border-radius:3px; }
 </style>
 </head>
 <body>
@@ -114,32 +105,28 @@
 
 <div class="container">
 
-  <!-- Stat Cards -->
   <div class="stats-grid">
-    <div class="stat-card">
+    <div class="stat-card" id="card-blocks">
       <div class="value" id="stat-blocks">0</div>
       <div class="label">Block Height</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" id="card-consecutive">
       <div class="value" id="stat-consecutive">0</div>
-      <div class="label">Consecutive Blocks</div>
+      <div class="label">Consecutive Blocks (Mallory)</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" id="card-attacks">
       <div class="value" id="stat-attacks">0</div>
       <div class="label">Attack Attempts</div>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" id="card-rejected">
       <div class="value" id="stat-rejected">0</div>
       <div class="label">Blocks Rejected (LPC)</div>
     </div>
   </div>
 
   <div class="row">
-
-    <!-- Config Panel -->
     <div class="card">
       <h3>⚙️ Simulation Configuration</h3>
-
       <div class="form-group">
         <label>Number of Miners</label>
         <input type="number" id="num-miners" value="5" min="2" max="20">
@@ -162,46 +149,45 @@
         </label>
         <span id="lpc-label">LPC Defense: <b>ENABLED</b></span>
       </div>
-
-      <button class="btn btn-primary" onclick="configureSimulation()">⚙️ configure</button>
-      <button class="btn btn-success" onclick="startSimulation()">▶ Start</button>
-      <button class="btn btn-danger"  onclick="stopSimulation()">■ Stop</button>
+      <div class="btn-row">
+        <button class="btn btn-config" id="btn-config" onclick="configureSimulation()">⚙️ Configure</button>
+        <button class="btn btn-start"  id="btn-start"  onclick="startSimulation()"     disabled>▶ Start</button>
+        <button class="btn btn-stop"   id="btn-stop"   onclick="stopSimulation()"      disabled>■ Stop</button>
+        <button class="btn btn-reset"               onclick="resetSimulation()">↺ Reset</button>
+      </div>
       <div id="status-msg"></div>
     </div>
 
-    <!-- LPC Defense Status -->
     <div class="card">
       <h3>🛡️ LPC Defense Monitor</h3>
-      <p style="font-size:13px; color:#90a4ae; margin-bottom:12px;">
+      <p style="font-size:13px;color:#90a4ae;margin-bottom:12px;">
         Consecutive blocks from same miner (limit: 6)
       </p>
       <div class="lpc-bar-bg" style="margin-bottom:8px;">
-        <div class="lpc-bar" id="lpc-bar" style="width:0%; background:#4caf50;"></div>
+        <div class="lpc-bar" id="lpc-bar" style="width:0%;background:#4caf50;"></div>
       </div>
       <p style="font-size:13px;" id="lpc-text">0 / 6 consecutive blocks</p>
       <br>
-      <p style="font-size:13px; color:#90a4ae;">Defense Status:</p>
+      <p style="font-size:13px;color:#90a4ae;">Defense Status:</p>
       <span class="status-badge badge-on" id="defense-badge">ENABLED</span>
       <br><br>
-      <p style="font-size:13px; color:#90a4ae;">Attacker Hash Power:</p>
-      <p style="font-size:22px; font-weight:bold; color:#f48fb1;" id="hash-display">0%</p>
+      <p style="font-size:13px;color:#90a4ae;">Attacker Hash Power:</p>
+      <p style="font-size:22px;font-weight:bold;color:#f48fb1;" id="hash-display">55%</p>
     </div>
   </div>
 
-  <!-- Chain Visualization -->
   <div class="card" style="margin-bottom:24px;">
     <h3>⛓️ Live Blockchain (Last 10 Blocks)</h3>
     <div id="chain-container">
-      <span style="color:#546e7a; font-size:13px;">Waiting for simulation to start...</span>
+      <span style="color:#546e7a;font-size:13px;">Waiting for simulation to start...</span>
     </div>
-    <div style="margin-top:12px; font-size:12px; color:#546e7a;">
-      <span style="background:#1b5e20; padding:2px 8px; border-radius:3px; margin-right:8px;">Honest</span>
-      <span style="background:#7f0000; padding:2px 8px; border-radius:3px; margin-right:8px;">Malicious</span>
-      <span style="background:#37474f; padding:2px 8px; border-radius:3px;">Genesis</span>
+    <div class="legend-row">
+      <span class="legend-pill" style="background:#1b5e20;">Honest</span>
+      <span class="legend-pill" style="background:#7f0000;">Malicious (Mallory)</span>
+      <span class="legend-pill" style="background:#37474f;">Genesis</span>
     </div>
   </div>
 
-  <!-- Events Log -->
   <div class="card">
     <h3>📋 Live Events Log</h3>
     <div id="events-log">
@@ -212,143 +198,197 @@
 </div>
 
 <script>
-  let polling = null;
+  let statsPoller  = null;
+  let eventsPoller = null;
+  let configured   = false;
 
-  // Toggle label
-  document.getElementById('lpc-toggle').addEventListener('change', function() {
+  // ── Toggle label (visual only — does NOT reconfigure) ──────────────────────
+  document.getElementById('lpc-toggle').addEventListener('change', function () {
     document.getElementById('lpc-label').innerHTML =
       'LPC Defense: <b>' + (this.checked ? 'ENABLED' : 'DISABLED') + '</b>';
+    // NOTE: toggling alone does not restart or reconfigure.
+    // User must click Configure again to apply the new setting.
+    if (configured) {
+      setStatus('⚠️ LPC setting changed — click Configure to apply.', '#ffd54f');
+    }
   });
 
-  function setStatus(msg, color='#ffd54f') {
+  function setStatus(msg, color = '#ffd54f') {
     const el = document.getElementById('status-msg');
     el.style.color = color;
     el.textContent = msg;
   }
 
+  function setBtns(state) {
+    // state: 'fresh' | 'configured' | 'running'
+    document.getElementById('btn-config').disabled = (state === 'running');
+    document.getElementById('btn-start').disabled  = (state !== 'configured');
+    document.getElementById('btn-stop').disabled   = (state !== 'running');
+  }
+
+  // ── API calls ──────────────────────────────────────────────────────────────
+
   async function configureSimulation() {
     setStatus('Configuring...');
+    stopPolling();
     const body = {
-      num_miners: parseInt(document.getElementById('num-miners').value),
-      hash_power: parseInt(document.getElementById('hash-power').value),
+      num_miners:      parseInt(document.getElementById('num-miners').value),
+      hash_power:      parseInt(document.getElementById('hash-power').value),
       attack_strategy: document.getElementById('attack-strategy').value,
-      enable_lpc: document.getElementById('lpc-toggle').checked
+      enable_lpc:      document.getElementById('lpc-toggle').checked
     };
-    const res = await fetch('/api/config', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(body)
-    });
-    const data = await res.json();
-    if (data.success) {
-      setStatus('✅ Configured! Click Start.', '#81c784');
-    } else {
-      setStatus('❌ ' + data.error, '#ef9a9a');
+    try {
+      const res  = await fetch('/api/config', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (data.success) {
+        configured = true;
+        setBtns('configured');
+        setStatus('✅ Configured — click Start.', '#81c784');
+        document.getElementById('hash-display').textContent = body.hash_power + '%';
+        updateDefenseBadge(body.enable_lpc);
+      } else {
+        setStatus('❌ ' + data.error, '#ef9a9a');
+      }
+    } catch (e) {
+      setStatus('❌ Network error', '#ef9a9a');
     }
   }
 
   async function startSimulation() {
-    setStatus('Starting simulation...');
-    const res = await fetch('/api/start', { method: 'POST' });
-    const data = await res.json();
-    if (data.success) {
-      setStatus('▶ Simulation running...', '#81c784');
-      startPolling();
-    } else {
-      setStatus('❌ ' + data.error, '#ef9a9a');
-    }
+    setStatus('Starting...');
+    try {
+      const res  = await fetch('/api/start', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        setBtns('running');
+        setStatus('▶ Simulation running...', '#81c784');
+        startPolling();
+      } else {
+        setStatus('❌ ' + data.error, '#ef9a9a');
+      }
+    } catch (e) { setStatus('❌ Network error', '#ef9a9a'); }
   }
 
   async function stopSimulation() {
     await fetch('/api/stop', { method: 'POST' });
-    setStatus('■ Simulation stopped.', '#ef9a9a');
+    setBtns('configured');
+    setStatus('■ Stopped.', '#ef9a9a');
     stopPolling();
   }
 
+  async function resetSimulation() {
+    stopPolling();
+    await fetch('/api/reset', { method: 'POST' });
+    configured = false;
+    setBtns('fresh');
+    setStatus('↺ Reset — configure and start again.', '#90a4ae');
+    document.getElementById('stat-blocks').textContent      = '0';
+    document.getElementById('stat-consecutive').textContent = '0';
+    document.getElementById('stat-attacks').textContent     = '0';
+    document.getElementById('stat-rejected').textContent    = '0';
+    document.getElementById('lpc-bar').style.width          = '0%';
+    document.getElementById('lpc-text').textContent         = '0 / 6 consecutive blocks';
+    document.getElementById('chain-container').innerHTML    =
+      '<span style="color:#546e7a;font-size:13px;">Waiting for simulation to start...</span>';
+    document.getElementById('events-log').innerHTML         =
+      '<div class="event-item event-default">Waiting for events...</div>';
+    ['card-blocks','card-consecutive','card-attacks','card-rejected']
+      .forEach(id => document.getElementById(id).classList.remove('alert'));
+  }
+
+  // ── Polling ────────────────────────────────────────────────────────────────
+
   function startPolling() {
-    if (polling) clearInterval(polling);
-    polling = setInterval(fetchStats, 1500);
-    fetchStats();
-    fetchEvents();
-    setInterval(fetchEvents, 2000);
+    fetchStats(); fetchEvents();
+    statsPoller  = setInterval(fetchStats,  1500);
+    eventsPoller = setInterval(fetchEvents, 2000);
   }
 
   function stopPolling() {
-    if (polling) clearInterval(polling);
+    clearInterval(statsPoller);
+    clearInterval(eventsPoller);
   }
 
   async function fetchStats() {
     try {
       const res = await fetch('/api/stats');
-      const d = await res.json();
+      const d   = await res.json();
 
-      document.getElementById('stat-blocks').textContent      = d.block_height || 0;
-      document.getElementById('stat-consecutive').textContent = d.consecutive_blocks || 0;
-      document.getElementById('stat-attacks').textContent     = d.attack_attempts || 0;
-      document.getElementById('stat-rejected').textContent    = d.blocks_rejected || 0;
+      document.getElementById('stat-blocks').textContent      = d.block_height       || 0;
+      document.getElementById('stat-consecutive').textContent = d.consecutive_blocks  || 0;
+      document.getElementById('stat-attacks').textContent     = d.attack_attempts     || 0;
+      document.getElementById('stat-rejected').textContent    = d.blocks_rejected     || 0;
       document.getElementById('hash-display').textContent     = (d.attacker_hash_power || 0) + '%';
 
-      // LPC bar
+      // Alert cards when something notable happens
+      document.getElementById('card-rejected').classList.toggle(
+        'alert', (d.blocks_rejected || 0) > 0);
+      document.getElementById('card-attacks').classList.toggle(
+        'alert', (d.attack_attempts || 0) > 0);
+      document.getElementById('card-consecutive').classList.toggle(
+        'alert', (d.consecutive_blocks || 0) >= 5);
+
+      // LPC bar — based on Mallory's consecutive count (0–6)
       const consec = d.consecutive_blocks || 0;
-      const pct = Math.min((consec / 6) * 100, 100);
-      const bar = document.getElementById('lpc-bar');
-      bar.style.width = pct + '%';
+      const pct    = Math.min((consec / 6) * 100, 100);
+      const bar    = document.getElementById('lpc-bar');
+      bar.style.width      = pct + '%';
       bar.style.background = pct >= 100 ? '#f44336' : pct >= 70 ? '#ff9800' : '#4caf50';
       document.getElementById('lpc-text').textContent = consec + ' / 6 consecutive blocks';
 
-      // Defense badge
-      const badge = document.getElementById('defense-badge');
-      if (d.defense_enabled) {
-        badge.textContent = 'ENABLED';
-        badge.className = 'status-badge badge-on';
-      } else {
-        badge.textContent = 'DISABLED';
-        badge.className = 'status-badge badge-off';
-      }
+      updateDefenseBadge(d.defense_enabled);
 
-      // Chain visualization
-      if (d.chain_data && d.chain_data.length > 0) {
-        renderChain(d.chain_data);
-      }
-    } catch(e) {}
+      if (d.chain_data && d.chain_data.length > 0) renderChain(d.chain_data);
+    } catch (e) {}
+  }
+
+  function updateDefenseBadge(enabled) {
+    const badge = document.getElementById('defense-badge');
+    badge.textContent = enabled ? 'ENABLED' : 'DISABLED';
+    badge.className   = 'status-badge ' + (enabled ? 'badge-on' : 'badge-off');
   }
 
   function renderChain(blocks) {
-    const container = document.getElementById('chain-container');
-    container.innerHTML = '';
+    const c = document.getElementById('chain-container');
+    c.innerHTML = '';
     blocks.forEach((b, i) => {
       if (i > 0) {
-        const arrow = document.createElement('span');
-        arrow.className = 'block-arrow';
-        arrow.textContent = '→';
-        container.appendChild(arrow);
+        const arr = document.createElement('span');
+        arr.className = 'block-arrow';
+        arr.textContent = '→';
+        c.appendChild(arr);
       }
       const box = document.createElement('div');
       box.className = 'block-box block-' + b.type;
       box.innerHTML = `<div style="font-weight:bold">#${b.index}</div>
                        <div style="color:#90a4ae;font-size:11px">${b.miner.substring(0,8)}</div>
                        <div style="font-size:10px;opacity:0.6">${b.hash}</div>`;
-      container.appendChild(box);
+      c.appendChild(box);
     });
   }
 
   async function fetchEvents() {
     try {
       const res = await fetch('/api/events');
-      const d = await res.json();
+      const d   = await res.json();
       if (!d.events || d.events.length === 0) return;
       const log = document.getElementById('events-log');
       log.innerHTML = '';
       [...d.events].reverse().forEach(ev => {
         const div = document.createElement('div');
-        const cls = 'event-' + (ev.event_type || 'default');
-        div.className = 'event-item ' + cls;
+        div.className = 'event-item event-' + (ev.event_type || 'default');
         const t = new Date(ev.timestamp * 1000).toLocaleTimeString();
         div.textContent = `[${t}] ${ev.event_type} — Block #${ev.block_height}`;
         log.appendChild(div);
       });
-    } catch(e) {}
+    } catch (e) {}
   }
+
+  // Init button states
+  setBtns('fresh');
 </script>
 </body>
 </html>

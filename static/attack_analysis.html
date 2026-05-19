@@ -1,70 +1,78 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Attack Analysis - Blockchain Simulation</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Segoe UI', sans-serif; background: #0f1117; color: #e0e0e0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI',sans-serif; background:#0f1117; color:#e0e0e0; }
 
   .navbar {
-    background: #1a1d2e; padding: 14px 30px;
-    display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 2px solid #c62828;
+    background:#1a1d2e; padding:14px 30px;
+    display:flex; align-items:center; justify-content:space-between;
+    border-bottom:2px solid #c62828;
   }
-  .navbar h1 { font-size: 20px; color: #ef9a9a; }
-  .navbar a { color: #90caf9; text-decoration: none; font-size: 14px;
-    padding: 6px 14px; border: 1px solid #2e75b6; border-radius: 4px; }
-  .navbar a:hover { background: #2e75b6; color: #fff; }
+  .navbar h1 { font-size:20px; color:#ef9a9a; }
+  .navbar a { color:#90caf9; text-decoration:none; font-size:14px;
+    padding:6px 14px; border:1px solid #2e75b6; border-radius:4px; }
+  .navbar a:hover { background:#2e75b6; color:#fff; }
 
-  .container { max-width: 1300px; margin: 0 auto; padding: 24px; }
+  .container { max-width:1300px; margin:0 auto; padding:24px; }
 
-  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
   .stat-card {
-    background: #1a1d2e; border-radius: 10px; padding: 20px;
-    border-left: 4px solid #c62828; text-align: center;
+    background:#1a1d2e; border-radius:10px; padding:20px;
+    border-left:4px solid #c62828; text-align:center;
   }
-  .stat-card .value { font-size: 36px; font-weight: bold; color: #ef9a9a; }
-  .stat-card .label { font-size: 13px; color: #90a4ae; margin-top: 6px; }
+  .stat-card .value { font-size:36px; font-weight:bold; color:#ef9a9a; }
+  .stat-card .label { font-size:13px; color:#90a4ae; margin-top:6px; }
 
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
-  .card { background: #1a1d2e; border-radius: 10px; padding: 20px; }
-  .card h3 { font-size: 15px; color: #ef9a9a; margin-bottom: 16px;
-    border-bottom: 1px solid #263040; padding-bottom: 8px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:24px; }
+  .card { background:#1a1d2e; border-radius:10px; padding:20px; }
+  .card h3 { font-size:15px; color:#ef9a9a; margin-bottom:16px;
+    border-bottom:1px solid #263040; padding-bottom:8px; }
 
-  /* Bar chart */
-  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
-  .bar-row { display: flex; align-items: center; gap: 10px; }
-  .bar-label { width: 140px; font-size: 12px; color: #90a4ae; text-align: right; }
-  .bar-bg { flex: 1; background: #263040; border-radius: 4px; height: 20px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 4px; transition: width 0.5s; }
-  .bar-val { width: 50px; font-size: 12px; color: #e0e0e0; }
+  .bar-chart { display:flex; flex-direction:column; gap:10px; }
+  .bar-row   { display:flex; align-items:center; gap:10px; }
+  .bar-label { width:150px; font-size:12px; color:#90a4ae; text-align:right; }
+  .bar-bg    { flex:1; background:#263040; border-radius:4px; height:20px; overflow:hidden; }
+  .bar-fill  { height:100%; border-radius:4px; transition:width 0.5s; }
+  .bar-val   { width:50px; font-size:12px; color:#e0e0e0; }
 
-  /* Comparison table */
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th { background: #263040; padding: 10px; text-align: left; color: #90caf9; }
-  td { padding: 10px; border-bottom: 1px solid #1e2a3a; }
-  tr:hover td { background: #1e2535; }
-  .good { color: #81c784; font-weight: bold; }
-  .bad  { color: #ef9a9a; font-weight: bold; }
+  /* Summary table */
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { background:#263040; padding:10px; text-align:left; color:#90caf9; }
+  td { padding:10px; border-bottom:1px solid #1e2a3a; }
+  tr:hover td { background:#1e2535; }
+  .good { color:#81c784; font-weight:bold; }
+  .bad  { color:#ef9a9a; font-weight:bold; }
+  .neutral { color:#90a4ae; }
 
-  /* Miner distribution donut-like list */
-  .miner-list { display: flex; flex-direction: column; gap: 8px; }
-  .miner-row { display: flex; align-items: center; gap: 10px; }
-  .miner-name { width: 120px; font-size: 12px; color: #90a4ae; }
-  .miner-bar-bg { flex: 1; background: #263040; border-radius: 4px; height: 16px; overflow: hidden; }
-  .miner-bar { height: 100%; border-radius: 4px; }
-  .miner-pct { width: 45px; font-size: 12px; text-align: right; }
+  .miner-list { display:flex; flex-direction:column; gap:8px; }
+  .miner-row  { display:flex; align-items:center; gap:10px; }
+  .miner-name { width:120px; font-size:12px; color:#90a4ae; }
+  .miner-bar-bg { flex:1; background:#263040; border-radius:4px; height:16px; overflow:hidden; }
+  .miner-bar  { height:100%; border-radius:4px; }
+  .miner-pct  { width:45px; font-size:12px; text-align:right; }
 
-  .btn { padding: 8px 18px; border: none; border-radius: 6px; cursor: pointer;
-    font-size: 13px; font-weight: 600; }
-  .btn-primary { background: #2e75b6; color: white; }
-  .btn:hover { opacity: 0.85; }
+  .btn { padding:8px 18px; border:none; border-radius:6px; cursor:pointer;
+    font-size:13px; font-weight:600; }
+  .btn-primary { background:#2e75b6; color:white; }
+  .btn:hover { opacity:0.85; }
 
-  .utxo-list { font-size: 12px; font-family: 'Courier New', monospace;
-    background: #0f1117; padding: 12px; border-radius: 6px; max-height: 200px; overflow-y: auto; }
-  .utxo-item { padding: 4px 0; border-bottom: 1px solid #1e2a3a; color: #ffd54f; }
+  .utxo-list { font-size:12px; font-family:'Courier New',monospace;
+    background:#0f1117; padding:12px; border-radius:6px;
+    max-height:200px; overflow-y:auto; }
+  .utxo-item { padding:4px 0; border-bottom:1px solid #1e2a3a; color:#ffd54f; }
+
+  /* Run history table */
+  .run-history { overflow-x:auto; }
+  .run-history table td, .run-history table th { font-size:12px; padding:7px 10px; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; }
+  .tag-lpc-on  { background:#1b5e20; color:#a5d6a7; }
+  .tag-lpc-off { background:#7f0000; color:#ef9a9a; }
+  .tag-shadow  { background:#263040; color:#90a4ae; }
 </style>
 </head>
 <body>
@@ -76,40 +84,39 @@
 
 <div class="container">
 
-  <!-- Stat Cards -->
+  <!-- Top stat cards — pulled from current /api/results -->
   <div class="stats-grid">
     <div class="stat-card">
-      <div class="value" id="a-total-attacks">0</div>
+      <div class="value" id="a-total-attacks">—</div>
       <div class="label">Total Attack Attempts</div>
     </div>
     <div class="stat-card">
-      <div class="value" id="a-success-rate">0%</div>
+      <div class="value" id="a-success-rate">—</div>
       <div class="label">Attack Success Rate</div>
     </div>
     <div class="stat-card">
-      <div class="value" id="a-utxo">0</div>
+      <div class="value" id="a-utxo">—</div>
       <div class="label">UTXO Mismatches</div>
     </div>
     <div class="stat-card">
-      <div class="value" id="a-double-spend">0</div>
+      <div class="value" id="a-double-spend">—</div>
       <div class="label">Double-Spend Attempts</div>
     </div>
   </div>
 
   <div class="row">
-
-    <!-- Attack Metrics Bar Chart -->
+    <!-- Attack Metrics bar chart -->
     <div class="card">
       <h3>📊 Attack Metrics</h3>
-      <div class="bar-chart" id="metrics-chart">
+      <div class="bar-chart">
         <div class="bar-row">
           <span class="bar-label">LPC Rejections</span>
-          <div class="bar-bg"><div class="bar-fill" id="bar-lpc" style="width:0%;background:#2e75b6;"></div></div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-lpc"  style="width:0%;background:#2e75b6;"></div></div>
           <span class="bar-val" id="val-lpc">0</span>
         </div>
         <div class="bar-row">
           <span class="bar-label">Attacks Attempted</span>
-          <div class="bar-bg"><div class="bar-fill" id="bar-att" style="width:0%;background:#ff9800;"></div></div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-att"  style="width:0%;background:#ff9800;"></div></div>
           <span class="bar-val" id="val-att">0</span>
         </div>
         <div class="bar-row">
@@ -124,64 +131,101 @@
         </div>
         <div class="bar-row">
           <span class="bar-label">Double Spends</span>
-          <div class="bar-bg"><div class="bar-fill" id="bar-ds" style="width:0%;background:#e91e63;"></div></div>
+          <div class="bar-bg"><div class="bar-fill" id="bar-ds"   style="width:0%;background:#e91e63;"></div></div>
           <span class="bar-val" id="val-ds">0</span>
         </div>
       </div>
     </div>
 
-    <!-- Miner Distribution -->
+    <!-- Miner distribution -->
     <div class="card">
       <h3>⛏️ Miner Block Distribution</h3>
       <div class="miner-list" id="miner-dist">
-        <p style="color:#546e7a; font-size:13px;">Waiting for simulation data...</p>
+        <p style="color:#546e7a;font-size:13px;">Waiting for simulation data...</p>
       </div>
     </div>
   </div>
 
-  <!-- Defense Comparison Table -->
+  <!--
+    LPC Defense Effectiveness Summary
+    ═══════════════════════════════════
+    FIX: reads /api/all_results which accumulates EVERY run (main + shadow).
+    We find the best LPC ON result and best LPC OFF result from all_results
+    and display them side by side, so the table is always fully populated
+    after any run regardless of which toggle state the user started with.
+  -->
   <div class="card" style="margin-bottom:24px;">
     <h3>🛡️ LPC Defense Effectiveness Summary</h3>
     <table>
       <thead>
         <tr>
           <th>Metric</th>
-          <th>With LPC Defense</th>
-          <th>Without LPC Defense</th>
+          <th style="color:#81c784;">With LPC Defense</th>
+          <th style="color:#ef9a9a;">Without LPC Defense</th>
           <th>Impact</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>Attack Success Rate</td>
-          <td class="good">0%</td>
-          <td class="bad" id="tbl-success-rate">—</td>
+          <td class="good"  id="tbl-sr-on">—</td>
+          <td class="bad"   id="tbl-sr-off">—</td>
           <td id="tbl-impact">—</td>
         </tr>
         <tr>
-          <td>Blocks Rejected</td>
-          <td id="tbl-lpc-rej" class="good">—</td>
-          <td>0</td>
+          <td>Blocks Rejected (LPC)</td>
+          <td class="good"  id="tbl-rej-on">—</td>
+          <td class="neutral" id="tbl-rej-off">—</td>
           <td>LPC blocks consecutive mining</td>
         </tr>
         <tr>
           <td>UTXO Mismatches Detected</td>
-          <td id="tbl-utxo">—</td>
-          <td>—</td>
+          <td id="tbl-utxo-on">—</td>
+          <td id="tbl-utxo-off">—</td>
           <td>Double-spend detection active</td>
         </tr>
         <tr>
           <td>Chain Length</td>
-          <td id="tbl-chain">—</td>
-          <td>—</td>
+          <td id="tbl-chain-on">—</td>
+          <td id="tbl-chain-off">—</td>
           <td>Normal block production</td>
+        </tr>
+        <tr>
+          <td>Successful Attacks</td>
+          <td class="good" id="tbl-succ-on">—</td>
+          <td class="bad"  id="tbl-succ-off">—</td>
+          <td>Attacks stopped by LPC</td>
         </tr>
       </tbody>
     </table>
     <button class="btn btn-primary" style="margin-top:14px;" onclick="refreshAll()">🔄 Refresh Data</button>
   </div>
 
-  <!-- Recent Attack Events -->
+  <!-- Run History — shows every individual run so nothing is hidden -->
+  <div class="card" style="margin-bottom:24px;">
+    <h3>📈 All Run History</h3>
+    <div class="run-history">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Scenario</th>
+            <th>Type</th>
+            <th>Success Rate</th>
+            <th>LPC Rejections</th>
+            <th>UTXO Mismatches</th>
+            <th>Chain Length</th>
+            <th>Successful Attacks</th>
+          </tr>
+        </thead>
+        <tbody id="run-history-body">
+          <tr><td colspan="8" style="color:#546e7a;text-align:center;">No runs yet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recent attack events -->
   <div class="card">
     <h3>🚨 Recent Attack Events</h3>
     <div class="utxo-list" id="attack-events">
@@ -192,10 +236,10 @@
 </div>
 
 <script>
-  const ATTACK_EVENTS = [
-    'attack_started', 'attack_published',
-    'utxo_mismatch', 'double_spend_detected',
-    'chain_reorganization', 'lpc_triggered', 'block_rejected'
+  const ATTACK_EVENT_TYPES = [
+    'attack_started','attack_published','utxo_mismatch',
+    'double_spend_detected','chain_reorganization',
+    'lpc_triggered','block_rejected'
   ];
 
   const MINER_COLORS = [
@@ -204,66 +248,170 @@
   ];
 
   async function refreshAll() {
-    await fetchResults();
-    await fetchEvents();
+    await fetchCurrentResults();   // top cards + bar chart + miner dist
+    await fetchAllResults();       // summary table + run history
+    await fetchEvents();           // attack events log
   }
 
-  async function fetchResults() {
+  // ── Top cards + bar chart: /api/results (current run) ─────────────────────
+  async function fetchCurrentResults() {
     try {
       const res = await fetch('/api/results');
-      const d = await res.json();
-      if (!d || Object.keys(d).length === 0) return;
+      const d   = await res.json();
+      if (!d || !Object.keys(d).length) return;
 
-      const successRate = ((d.attack_success_rate || 0) * 100).toFixed(1);
+      const sr = ((d.attack_success_rate || 0) * 100).toFixed(1);
+      document.getElementById('a-total-attacks').textContent = d.total_attacks        || 0;
+      document.getElementById('a-success-rate').textContent  = sr + '%';
+      document.getElementById('a-utxo').textContent          = d.utxo_mismatches      || 0;
+      document.getElementById('a-double-spend').textContent  = d.double_spend_attempts|| 0;
 
-      document.getElementById('a-total-attacks').textContent  = d.total_attacks || 0;
-      document.getElementById('a-success-rate').textContent   = successRate + '%';
-      document.getElementById('a-utxo').textContent           = d.utxo_mismatches || 0;
-      document.getElementById('a-double-spend').textContent   = d.double_spend_attempts || 0;
-
-      // Bar chart — normalize to max value
       const vals = {
-        lpc:  d.lpc_rejections       || 0,
-        att:  d.total_attacks        || 0,
-        succ: d.successful_attacks   || 0,
-        utxo: d.utxo_mismatches      || 0,
-        ds:   d.double_spend_attempts|| 0
+        lpc:  d.lpc_rejections        || 0,
+        att:  d.total_attacks         || 0,
+        succ: d.successful_attacks    || 0,
+        utxo: d.utxo_mismatches       || 0,
+        ds:   d.double_spend_attempts || 0
       };
-      const maxVal = Math.max(...Object.values(vals), 1);
+      const maxV = Math.max(...Object.values(vals), 1);
+      Object.entries(vals).forEach(([k, v]) => setBar(k, v, maxV));
 
-      setBar('lpc',  vals.lpc,  maxVal);
-      setBar('att',  vals.att,  maxVal);
-      setBar('succ', vals.succ, maxVal);
-      setBar('utxo', vals.utxo, maxVal);
-      setBar('ds',   vals.ds,   maxVal);
-
-      // Table
-      document.getElementById('tbl-success-rate').textContent = successRate + '%';
-      document.getElementById('tbl-impact').textContent =
-        d.lpc_defense_enabled ? '✅ Defense reduced attacks' : '⚠️ No defense active';
-      document.getElementById('tbl-lpc-rej').textContent = d.lpc_rejections || 0;
-      document.getElementById('tbl-utxo').textContent    = d.utxo_mismatches || 0;
-      document.getElementById('tbl-chain').textContent   = (d.chain_length || 0) + ' blocks';
-
-      // Miner distribution
-      if (d.miner_distribution) {
-        renderMinerDist(d.miner_distribution);
-      }
-    } catch(e) {}
+      if (d.miner_distribution) renderMinerDist(d.miner_distribution);
+    } catch (e) {}
   }
 
+  // ── Summary table + run history: /api/all_results ─────────────────────────
+  async function fetchAllResults() {
+    try {
+      const res  = await fetch('/api/all_results');
+      const runs = await res.json();
+      if (!runs || runs.length === 0) return;
+
+      // Find best LPC ON and LPC OFF results from all accumulated runs.
+      // Prefer non-shadow (main) runs; fall back to shadow if only one side ran.
+      const onRuns  = runs.filter(r => r.scenario === 'LPC ON');
+      const offRuns = runs.filter(r => r.scenario === 'LPC OFF');
+
+      // Pick the main run if available, else shadow
+      const pickBest = arr =>
+        arr.find(r => !r.is_shadow) || arr[arr.length - 1] || null;
+
+      const onR  = pickBest(onRuns);
+      const offR = pickBest(offRuns);
+
+      // Fill summary table
+      if (onR) {
+        const sr = ((onR.attack_success_rate || 0) * 100).toFixed(1);
+        document.getElementById('tbl-sr-on').textContent    = sr + '%';
+        document.getElementById('tbl-rej-on').textContent   = onR.lpc_rejections    ?? '—';
+        document.getElementById('tbl-utxo-on').textContent  = onR.utxo_mismatches   ?? '—';
+        document.getElementById('tbl-chain-on').textContent = (onR.chain_length ?? '—') + (onR.chain_length != null ? ' blocks' : '');
+        document.getElementById('tbl-succ-on').textContent  = onR.successful_attacks ?? '—';
+      }
+      if (offR) {
+        const sr = ((offR.attack_success_rate || 0) * 100).toFixed(1);
+        document.getElementById('tbl-sr-off').textContent    = sr + '%';
+        document.getElementById('tbl-rej-off').textContent   = offR.lpc_rejections    ?? 0;
+        document.getElementById('tbl-utxo-off').textContent  = offR.utxo_mismatches   ?? '—';
+        document.getElementById('tbl-chain-off').textContent = (offR.chain_length ?? '—') + (offR.chain_length != null ? ' blocks' : '');
+        document.getElementById('tbl-succ-off').textContent  = offR.successful_attacks ?? '—';
+      }
+
+      // Impact cell
+      if (onR && offR) {
+        const srOn  = (onR.attack_success_rate  || 0) * 100;
+        const srOff = (offR.attack_success_rate || 0) * 100;
+        const impact = document.getElementById('tbl-impact');
+        if (srOn < srOff) {
+          impact.innerHTML = '✅ Defense reduced attacks by ' + (srOff - srOn).toFixed(1) + '%';
+          impact.className = 'good';
+        } else if (srOn === srOff) {
+          impact.textContent = '⚠️ No measurable difference';
+          impact.className = '';
+        } else {
+          impact.textContent = '❌ Defense did not reduce attacks';
+          impact.className = 'bad';
+        }
+      } else {
+        document.getElementById('tbl-impact').textContent =
+          '— Run both LPC ON and OFF to see comparison';
+      }
+
+      // Run history table
+      renderRunHistory(runs);
+    } catch (e) { console.error('fetchAllResults error:', e); }
+  }
+
+  function renderRunHistory(runs) {
+    const tbody = document.getElementById('run-history-body');
+    tbody.innerHTML = '';
+    if (!runs.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="color:#546e7a;text-align:center;">No runs yet</td></tr>';
+      return;
+    }
+    [...runs].reverse().forEach(r => {
+      const sr = ((r.attack_success_rate || 0) * 100).toFixed(1) + '%';
+      const scenarioTag = r.scenario === 'LPC ON'
+        ? '<span class="tag tag-lpc-on">LPC ON</span>'
+        : '<span class="tag tag-lpc-off">LPC OFF</span>';
+      const typeTag = r.is_shadow
+        ? '<span class="tag tag-shadow">Shadow</span>'
+        : '<span class="tag tag-lpc-on" style="background:#1a3a5a;color:#90caf9;">Main</span>';
+      const srClass = (r.attack_success_rate || 0) > 0 ? 'bad' : 'good';
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${r.run}</td>
+        <td>${scenarioTag}</td>
+        <td>${typeTag}</td>
+        <td class="${srClass}">${sr}</td>
+        <td>${r.lpc_rejections    ?? 0}</td>
+        <td>${r.utxo_mismatches   ?? 0}</td>
+        <td>${r.chain_length      ?? '—'}</td>
+        <td>${r.successful_attacks ?? 0}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // ── Events log ─────────────────────────────────────────────────────────────
+  async function fetchEvents() {
+    try {
+      const res = await fetch('/api/events');
+      const d   = await res.json();
+      if (!d.events || !d.events.length) return;
+
+      const attackEvts = d.events.filter(e => ATTACK_EVENT_TYPES.includes(e.event_type));
+      const container  = document.getElementById('attack-events');
+
+      if (!attackEvts.length) {
+        container.innerHTML = '<div class="utxo-item">No attack events yet.</div>';
+        return;
+      }
+      container.innerHTML = '';
+      [...attackEvts].reverse().forEach(ev => {
+        const div  = document.createElement('div');
+        div.className = 'utxo-item';
+        const t    = new Date(ev.timestamp * 1000).toLocaleTimeString();
+        const det  = JSON.stringify(ev.details).substring(0, 100);
+        div.textContent = `[${t}] ${ev.event_type.toUpperCase()} | Block #${ev.block_height} | ${det}`;
+        container.appendChild(div);
+      });
+    } catch (e) {}
+  }
+
+  // ── Helpers ────────────────────────────────────────────────────────────────
   function setBar(id, val, maxVal) {
     const pct = Math.min((val / maxVal) * 100, 100);
     document.getElementById('bar-' + id).style.width = pct + '%';
-    document.getElementById('val-' + id).textContent = val;
+    document.getElementById('val-' + id).textContent  = val;
   }
 
   function renderMinerDist(dist) {
-    const container = document.getElementById('miner-dist');
-    container.innerHTML = '';
+    const c = document.getElementById('miner-dist');
+    c.innerHTML = '';
     const entries = Object.entries(dist);
-    if (entries.length === 0) {
-      container.innerHTML = '<p style="color:#546e7a;font-size:13px;">No miner data yet.</p>';
+    if (!entries.length) {
+      c.innerHTML = '<p style="color:#546e7a;font-size:13px;">No miner data yet.</p>';
       return;
     }
     entries.forEach(([miner, data], i) => {
@@ -271,43 +419,17 @@
       const row = document.createElement('div');
       row.className = 'miner-row';
       row.innerHTML = `
-        <span class="miner-name">${miner.substring(0, 12)}</span>
+        <span class="miner-name">${miner.substring(0,14)}</span>
         <div class="miner-bar-bg">
-          <div class="miner-bar" style="width:${data.percentage.toFixed(1)}%;background:${color};"></div>
+          <div class="miner-bar" style="width:${(data.percentage||0).toFixed(1)}%;background:${color};"></div>
         </div>
-        <span class="miner-pct" style="color:${color}">${data.percentage.toFixed(1)}%</span>
+        <span class="miner-pct" style="color:${color}">${(data.percentage||0).toFixed(1)}%</span>
       `;
-      container.appendChild(row);
+      c.appendChild(row);
     });
   }
 
-  async function fetchEvents() {
-    try {
-      const res = await fetch('/api/events');
-      const d = await res.json();
-      if (!d.events || d.events.length === 0) return;
-
-      const attackEvts = d.events.filter(e => ATTACK_EVENTS.includes(e.event_type));
-      const container = document.getElementById('attack-events');
-
-      if (attackEvts.length === 0) {
-        container.innerHTML = '<div class="utxo-item">No attack events detected yet.</div>';
-        return;
-      }
-
-      container.innerHTML = '';
-      [...attackEvts].reverse().forEach(ev => {
-        const div = document.createElement('div');
-        div.className = 'utxo-item';
-        const t = new Date(ev.timestamp * 1000).toLocaleTimeString();
-        const details = JSON.stringify(ev.details).substring(0, 80);
-        div.textContent = `[${t}] ${ev.event_type.toUpperCase()} | Block #${ev.block_height} | ${details}`;
-        container.appendChild(div);
-      });
-    } catch(e) {}
-  }
-
-  // Auto-refresh every 3 seconds
+  // Auto-refresh every 3 s
   refreshAll();
   setInterval(refreshAll, 3000);
 </script>
